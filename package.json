@@ -1,0 +1,16 @@
+{
+  "name": "sge-sistema-gestao-escolar",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Sistema de Gestão Escolar com módulo de identificação QR Code",
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "node -e \"require('fs').copyFileSync('node_modules/qrcodejs/qrcode.min.js','public/qrcode.min.js')\""
+  },
+  "dependencies": {
+    "qrcodejs": "1.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
