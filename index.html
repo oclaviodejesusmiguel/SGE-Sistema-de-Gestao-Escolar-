@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
+<meta name="description" content="SGE - Sistema de Gestão Escolar">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>SGE | Sistema de Gestão Escolar</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-brand"><div class="brand-mark" id="loginLogo">SGE</div><div><strong id="loginSchoolName">Minha Escola</strong><small>Portal de acesso escolar</small></div></div>
+    <div class="login-tabs"><button class="login-tab active" data-login="admin">Administrador</button><button class="login-tab" data-login="student">Aluno</button></div>
+    <form id="adminLogin" class="login-form">
+      <h2>Acesso administrativo</h2><p>Entre para gerir as informações da instituição.</p>
+      <label>Utilizador</label><input name="username" value="admin" autocomplete="username" required>
+      <label>Palavra-passe</label><input name="password" type="password" placeholder="Introduza a palavra-passe" autocomplete="current-password" required>
+      <button class="btn btn-primary login-submit">Entrar no sistema</button>
+      <small class="login-hint">Acesso inicial de demonstração: admin / Sge@2026</small>
+    </form>
+    <form id="studentLogin" class="login-form hidden">
+      <h2>Portal do aluno</h2><p>Consulte apenas as suas informações escolares.</p>
+      <label>Número de matrícula</label><input name="matricula" placeholder="Ex.: SGE-0001" required>
+      <label>Código de acesso</label><input name="accessCode" type="password" placeholder="Código fornecido pela secretaria" required>
+      <button class="btn btn-primary login-submit">Entrar no portal</button>
+    </form>
+    <div id="loginError" class="login-error"></div>
+  </div>
+</div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark" id="sidebarLogo">SGE</div><div><strong id="sidebarSchoolName">SGE Escolar</strong><small>Gestão integrada</small></div></div>
+  <div class="school-label">PAINEL DA ESCOLA</div>
+  <nav id="navigation">
+    <button class="nav-item active" data-page="dashboard">▦ <span>Painel geral</span></button>
+    <div class="nav-heading">GESTÃO ACADÉMICA</div>
+    <button class="nav-item" data-page="students">♙ <span>Alunos</span></button>
+    <button class="nav-item" data-page="teachers">♟ <span>Professores</span></button>
+    <button class="nav-item" data-page="identification">▦ <span>Identificação QR</span></button>
+    <button class="nav-item" data-page="classes">▤ <span>Turmas</span></button>
+    <button class="nav-item" data-page="subjects">▧ <span>Disciplinas</span></button>
+    <button class="nav-item" data-page="enrollments">＋ <span>Matrículas</span></button>
+    <div class="nav-heading">GESTÃO PEDAGÓGICA</div>
+    <button class="nav-item" data-page="grades">✎ <span>Notas e avaliações</span></button>
+    <button class="nav-item" data-page="attendance">◷ <span>Presenças e faltas</span></button>
+    <div class="nav-heading">ADMINISTRAÇÃO</div>
+    <button class="nav-item" data-page="payments">◎ <span>Pagamentos</span></button>
+    <button class="nav-item" data-page="reports">▥ <span>Relatórios</span></button>
+    <button class="nav-item" data-page="settings">⚙ <span>Dados da escola</span></button>
+  </nav>
+  <div class="sidebar-footer">SGE • Área privada</div>
+</aside>
+<main class="main">
+  <header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div><span class="eyebrow">SISTEMA DE GESTÃO ESCOLAR</span><h1 id="pageTitle">Painel geral</h1></div><div class="top-right"><span id="userLabel">Administrador</span><button class="btn btn-light" id="logoutBtn">Terminar sessão</button></div></header>
+  <section id="content" class="content"></section><footer>© 2026 SGE Escolar · Plataforma de demonstração</footer>
+</main>
+<div id="studentPortal" class="student-portal hidden"></div>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow">REGISTO</span><h2 id="modalTitle">Adicionar registo</h2></div><button class="close-btn" id="closeModal">×</button></div><form id="recordForm"><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancelar</button><button class="btn btn-primary" type="submit">Guardar registo</button></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="qrcode.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'"></script>
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => console.error("Falha ao registar Service Worker:", err));
+  });
+}
+</script>
+</body></html>
